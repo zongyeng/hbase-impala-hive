@@ -123,30 +123,13 @@ impala/
 
 ## 🚀 설치 및 실행
 
-### 1. Docker 네트워크 생성
-```powershell
-docker network create quickstart-network
-```
-
-### 2. 이미지 빌드
-```powershell
-# HBase 이미지 빌드
-docker-compose -f start.yml build hbase
-
-# Hive 이미지 빌드
-docker-compose -f start.yml build hive
-```
-
-### 3. 서비스 시작
+### 1. 서비스 시작
 ```powershell
 # 전체 서비스 시작 (백그라운드)
 docker-compose -f start.yml up -d
-
-# 또는 로그 확인하며 시작
-docker-compose -f start.yml up
 ```
 
-### 4. 서비스 상태 확인
+### 2. 서비스 상태 확인
 ```powershell
 # 컨테이너 상태 확인
 docker-compose -f start.yml ps
@@ -157,7 +140,7 @@ docker logs quickstart-hive
 docker logs quickstart-hive-metastore
 ```
 
-### 5. 서비스 중지
+### 3. 서비스 중지
 ```powershell
 # 서비스 중지 (데이터 유지)
 docker-compose -f start.yml stop
@@ -241,11 +224,6 @@ docker exec -it quickstart-hbase hbase hbck
 
 ### 2. Hive 테스트
 
-#### Beeline 접속 (Hive CLI)
-```powershell
-docker exec -it quickstart-hive beeline -u jdbc:hive2://localhost:10000
-```
-
 #### HBase 외부 테이블 생성
 ```sql
 -- HBase 테이블을 Hive 외부 테이블로 매핑
@@ -284,8 +262,6 @@ SHOW TABLES;
 -- 테이블 스키마 확인
 DESCRIBE FORMATTED hive_employees;
 
--- 종료
-!quit
 ```
 
 #### Hive 내부 테이블 생성 (선택사항)
@@ -313,11 +289,6 @@ SELECT * FROM departments;
 ---
 
 ### 3. Impala 테스트
-
-#### Impala Shell 접속
-```powershell
-docker exec -it impalad-1 impala-shell
-```
 
 #### Hive 메타스토어 갱신 및 조회
 ```sql
@@ -353,8 +324,6 @@ DESCRIBE FORMATTED hive_employees;
 -- 쿼리 프로파일 (성능 분석)
 PROFILE;
 
--- 종료
-quit;
 ```
 
 #### Impala 쿼리 성능 비교
@@ -374,9 +343,7 @@ SELECT department, AVG(salary) FROM hive_employees GROUP BY department;
 
 #### JDBC 드라이버 다운로드
 ```
-https://dbschema.com/jdbc-driver/impala.html
-또는
-https://www.cloudera.com/downloads/connectors/hive/jdbc.html
+DBeaver에서 설치
 ```
 
 #### DBeaver 연결 설정
@@ -384,8 +351,8 @@ https://www.cloudera.com/downloads/connectors/hive/jdbc.html
 2. **연결 정보 입력:**
    - **Host**: `localhost`
    - **Port**: `10000`
-   - **Database**: `default`
-   - **Username**: `hive` (또는 비워두기)
+   - **Database**: 비워두기
+   - **Username**: 비워두기
    - **Password**: 비워두기
    - **JDBC URL**: `jdbc:hive2://localhost:10000/default`
 
@@ -410,16 +377,16 @@ SELECT * FROM hive_employees;
 ### 2. Impala 연결
 
 #### JDBC 드라이버 다운로드
-Hive와 동일한 드라이버 사용 가능 (Cloudera JDBC Driver)
+https://dbschema.com/jdbc-driver/impala.html
 
 #### DBeaver 연결 설정
 1. **새 연결** → **Apache Impala** (또는 Generic JDBC)
 2. **연결 정보 입력:**
    - **Host**: `localhost`
    - **Port**: `21050` (HS2 포트)
-   - **Database**: `default`
-   - **Username**: `impala` (또는 비워두기)
-   - **JDBC URL**: `jdbc:hive2://localhost:21050/default;auth=noSasl`
+   - **Database**: `defult`
+   - **Username**: 비워두기
+   - **JDBC URL**: `jdbc:impala://localhost:21050/default`
 
 3. **연결 테스트** → **완료**
 
