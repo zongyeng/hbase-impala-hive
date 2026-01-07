@@ -1,0 +1,108 @@
+<?xml version="1.0"?>
+<?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+<configuration>
+  <!-- ZooKeeper Quorum 설정 -->
+  <property>
+    <name>hbase.zookeeper.quorum</name>
+    <value>quickstart-hbase</value>
+    <description>Zookeeper quorum hostnames</description>
+  </property>
+
+  <!-- ZooKeeper 클라이언트 포트 -->
+  <property>
+    <name>hbase.zookeeper.property.clientPort</name>
+    <value>2181</value>
+    <description>Port for ZooKeeper client connections</description>
+  </property>
+
+  <!-- HBase 루트 디렉토리 -->
+  <property>
+    <name>hbase.rootdir</name>
+    <value>hdfs://namenode:9000/hbase</value>
+    <description>HBase root directory in HDFS</description>
+  </property>
+
+  <!-- 분산 모드 설정 -->
+  <property>
+    <name>hbase.cluster.distributed</name>
+    <value>true</value>
+    <description>Run in distributed mode</description>
+  </property>
+
+  <!-- HBase Master 정보 포트 -->
+  <property>
+    <name>hbase.master.info.port</name>
+    <value>16010</value>
+    <description>HBase Master web UI port</description>
+  </property>
+
+  <!-- HBase Master 포트 -->
+  <property>
+    <name>hbase.master.port</name>
+    <value>16000</value>
+    <description>HBase Master RPC port</description>
+  </property>
+
+  <!-- RegionServer 포트 -->
+  <property>
+    <name>hbase.regionserver.port</name>
+    <value>16020</value>
+    <description>HBase RegionServer RPC port</description>
+  </property>
+
+  <!-- RegionServer 정보 포트 -->
+  <property>
+    <name>hbase.regionserver.info.port</name>
+    <value>16030</value>
+    <description>HBase RegionServer web UI port</description>
+  </property>
+
+  <!-- ZooKeeper 데이터 디렉토리 -->
+  <property>
+    <name>hbase.zookeeper.property.dataDir</name>
+    <value>/opt/zookeeper/data</value>
+    <description>ZooKeeper data directory</description>
+  </property>
+
+  <!-- 임시 디렉토리 -->
+  <property>
+    <name>hbase.tmp.dir</name>
+    <value>/opt/hbase/tmp</value>
+    <description>Temporary directory on the local filesystem</description>
+  </property>
+
+  <!-- WAL (Write-Ahead Log) 설정 -->
+  <property>
+    <name>hbase.wal.provider</name>
+    <value>filesystem</value>
+    <description>WAL provider implementation</description>
+  </property>
+
+  <!-- 안전 모드 비활성화 (개발 환경) -->
+  <property>
+    <name>hbase.unsafe.stream.capability.enforce</name>
+    <value>false</value>
+    <description>Disable stream capability enforcement</description>
+  </property>
+
+  <!-- HBase 네임스페이스 자동 생성 -->
+  <property>
+    <name>hbase.namespace.auditor.chore.period</name>
+    <value>60000</value>
+    <description>Namespace auditor period in milliseconds</description>
+  </property>
+
+  <!-- RPC 타임아웃 설정 -->
+  <property>
+    <name>hbase.rpc.timeout</name>
+    <value>60000</value>
+    <description>RPC timeout in milliseconds</description>
+  </property>
+
+  <!-- Client 타임아웃 설정 -->
+  <property>
+    <name>hbase.client.scanner.timeout.period</name>
+    <value>60000</value>
+    <description>Scanner timeout in milliseconds</description>
+  </property>
+</configuration>

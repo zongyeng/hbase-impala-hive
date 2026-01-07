@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+<configuration>
+    <!-- ZooKeeper 연결 설정 -->
+    <property>
+        <name>hbase.zookeeper.quorum</name>
+        <value>quickstart-hbase</value>
+        <description>HBase ZooKeeper Quorum</description>
+    </property>
+
+    <property>
+        <name>hbase.zookeeper.property.clientPort</name>
+        <value>2181</value>
+        <description>ZooKeeper client port</description>
+    </property>
+
+    <!-- HBase 루트 디렉토리 -->
+    <property>
+        <name>hbase.rootdir</name>
+        <value>file:///data/hbase</value>
+        <description>HBase root directory</description>
+    </property>
+
+    <!-- 클러스터 모드 -->
+    <property>
+        <name>hbase.cluster.distributed</name>
+        <value>false</value>
+        <description>Standalone mode</description>
+    </property>
+
+    <!-- HBase Master 정보 -->
+    <property>
+        <name>hbase.master</name>
+        <value>hbase:16000</value>
+        <description>HBase Master address</description>
+    </property>
+
+    <!-- RPC 타임아웃 -->
+    <property>
+        <name>hbase.rpc.timeout</name>
+        <value>600000</value>
+    </property>
+
+    <!-- 클라이언트 타임아웃 -->
+    <property>
+        <name>hbase.client.scanner.timeout.period</name>
+        <value>600000</value>
+    </property>
+
+    <property>
+        <name>hbase.client.operation.timeout</name>
+        <value>600000</value>
+    </property>
+</configuration>

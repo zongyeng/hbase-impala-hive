@@ -1,0 +1,135 @@
+<?xml version="1.0"?>
+<?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+<configuration>
+    <!-- Metastore 원격 모드 (HMS 사용) -->
+    <property>
+        <name>hive.metastore.uris</name>
+        <value>thrift://quickstart-hive-metastore:9083</value>
+        <description>Hive Metastore Server URI</description>
+    </property>
+
+    <!-- Warehouse 디렉토리 -->
+    <property>
+        <name>hive.metastore.warehouse.dir</name>
+        <value>file:///data/hive/warehouse</value>
+        <description>Hive warehouse directory on local filesystem</description>
+    </property>
+
+    <!-- HiveServer2 설정 -->
+    <property>
+        <name>hive.server2.thrift.port</name>
+        <value>10000</value>
+    </property>
+
+    <property>
+        <name>hive.server2.thrift.bind.host</name>
+        <value>0.0.0.0</value>
+    </property>
+
+    <property>
+        <name>hive.server2.webui.port</name>
+        <value>10002</value>
+    </property>
+
+    <property>
+        <name>hive.server2.webui.host</name>
+        <value>0.0.0.0</value>
+    </property>
+
+    <!-- 인증 비활성화 (개발 환경) -->
+    <property>
+        <name>hive.server2.authentication</name>
+        <value>NONE</value>
+    </property>
+
+    <property>
+        <name>hive.server2.enable.doAs</name>
+        <value>false</value>
+    </property>
+
+    <!-- 임시 디렉토리 -->
+    <property>
+        <name>hive.exec.scratchdir</name>
+        <value>/tmp/hive</value>
+    </property>
+
+    <property>
+        <name>hive.exec.local.scratchdir</name>
+        <value>/tmp/hive/local</value>
+    </property>
+
+    <property>
+        <name>hive.downloaded.resources.dir</name>
+        <value>/tmp/hive/resources</value>
+    </property>
+
+    <!-- 쿼리 로그 디렉토리 -->
+    <property>
+        <name>hive.querylog.location</name>
+        <value>/opt/hive/logs</value>
+    </property>
+
+    <!-- HBase 통합 설정 - ZooKeeper 수정 -->
+    <property>
+        <name>hbase.zookeeper.quorum</name>
+        <value>quickstart-hbase</value>
+        <description>HBase ZooKeeper connection</description>
+    </property>
+
+    <property>
+        <name>hbase.zookeeper.property.clientPort</name>
+        <value>2181</value>
+    </property>
+
+    <!-- 벡터화 쿼리 실행 -->
+    <property>
+        <name>hive.vectorized.execution.enabled</name>
+        <value>true</value>
+    </property>
+
+    <!-- CBO (Cost-Based Optimizer) 활성화 -->
+    <property>
+        <name>hive.cbo.enable</name>
+        <value>true</value>
+    </property>
+
+    <property>
+        <name>hive.compute.query.using.stats</name>
+        <value>true</value>
+    </property>
+
+    <property>
+        <name>hive.stats.fetch.column.stats</name>
+        <value>true</value>
+    </property>
+
+    <property>
+        <name>hive.stats.fetch.partition.stats</name>
+        <value>true</value>
+    </property>
+
+    <!-- 트랜잭션 비활성화 (간단한 설정) -->
+    <property>
+        <name>hive.support.concurrency</name>
+        <value>false</value>
+        <description>Disable concurrency support</description>
+    </property>
+
+    <property>
+        <name>hive.txn.manager</name>
+        <value>org.apache.hadoop.hive.ql.lockmgr.DummyTxnManager</value>
+        <description>Use dummy transaction manager</description>
+    </property>
+
+    <!-- Notification 이벤트 비활성화 -->
+    <property>
+        <name>hive.metastore.event.db.notification.api.auth</name>
+        <value>false</value>
+    </property>
+
+    <property>
+        <name>hive.notification.event.poll.interval</name>
+        <value>0</value>
+    </property>
+
+</configuration>

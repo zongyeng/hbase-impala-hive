@@ -1,0 +1,154 @@
+<?xml version="1.0"?>
+<?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+<configuration>
+  <!-- Hive Metastore 설정 -->
+  <property>
+    <name>javax.jdo.option.ConnectionURL</name>
+    <value>jdbc:derby:;databaseName=/opt/hive/metastore_db;create=true</value>
+    <description>JDBC connection URL for metastore database</description>
+  </property>
+
+  <property>
+    <name>javax.jdo.option.ConnectionDriverName</name>
+    <value>org.apache.derby.jdbc.EmbeddedDriver</value>
+    <description>JDBC driver class name</description>
+  </property>
+
+  <!-- Metastore 서버 설정 -->
+  <property>
+    <name>hive.metastore.uris</name>
+    <value>thrift://quickstart-hive-metastore:9083</value>
+    <description>Metastore server URI</description>
+  </property>
+
+  <property>
+    <name>hive.metastore.warehouse.dir</name>
+    <value>/user/hive/warehouse</value>
+    <description>Location of default database for warehouse</description>
+  </property>
+
+  <!-- HBase 통합 설정 -->
+  <property>
+    <name>hive.aux.jars.path</name>
+    <value>file:///opt/hive/lib/hive-hbase-handler-3.1.3.jar,file:///opt/hbase/lib/hbase-client-2.4.17.jar,file:///opt/hbase/lib/hbase-protocol-2.4.17.jar</value>
+    <description>Auxiliary JAR files for HBase integration</description>
+  </property>
+
+  <property>
+    <name>hbase.zookeeper.quorum</name>
+    <value>quickstart-hbase</value>
+  </property>
+
+  <!-- HDFS 설정 -->
+  <property>
+    <name>hive.metastore.warehouse.external.dir</name>
+    <value>/user/hive/warehouse/external</value>
+    <description>Location for external tables</description>
+  </property>
+
+  <!-- 권한 설정 -->
+  <property>
+    <name>hive.metastore.schema.verification</name>
+    <value>false</value>
+    <description>Enforce metastore schema version consistency</description>
+  </property>
+
+  <property>
+    <name>hive.metastore.schema.verification.record.version</name>
+    <value>false</value>
+    <description>Record schema version</description>
+  </property>
+
+  <!-- 통계 자동 수집 -->
+  <property>
+    <name>hive.stats.autogather</name>
+    <value>true</value>
+    <description>Automatically gather statistics</description>
+  </property>
+
+  <!-- Server2 설정 -->
+  <property>
+    <name>hive.server2.thrift.port</name>
+    <value>10000</value>
+    <description>HiveServer2 Thrift port</description>
+  </property>
+
+  <property>
+    <name>hive.server2.thrift.bind.host</name>
+    <value>0.0.0.0</value>
+    <description>HiveServer2 bind address</description>
+  </property>
+
+  <property>
+    <name>hive.server2.webui.host</name>
+    <value>0.0.0.0</value>
+    <description>HiveServer2 web UI host</description>
+  </property>
+
+  <property>
+    <name>hive.server2.webui.port</name>
+    <value>10002</value>
+    <description>HiveServer2 web UI port</description>
+  </property>
+
+  <!-- 인증 설정 (개발 환경) -->
+  <property>
+    <name>hive.server2.authentication</name>
+    <value>NONE</value>
+    <description>Client authentication type</description>
+  </property>
+
+  <property>
+    <name>hive.server2.enable.doAs</name>
+    <value>false</value>
+    <description>Enable user impersonation</description>
+  </property>
+
+  <!-- 성능 최적화 -->
+  <property>
+    <name>hive.vectorized.execution.enabled</name>
+    <value>true</value>
+    <description>Enable vectorized query execution</description>
+  </property>
+
+  <property>
+    <name>hive.cbo.enable</name>
+    <value>true</value>
+    <description>Enable cost-based optimization</description>
+  </property>
+
+  <!-- 로그 설정 -->
+  <property>
+    <name>hive.querylog.location</name>
+    <value>/opt/hive/logs</value>
+    <description>Query log directory</description>
+  </property>
+
+  <!-- Tez 설정 (옵션) -->
+  <property>
+    <name>hive.tez.container.size</name>
+    <value>1024</value>
+    <description>Tez container size in MB</description>
+  </property>
+
+  <property>
+    <name>hive.metastore.event.db.notification.api.auth</name>
+    <value>false</value>
+  </property>
+  <property>
+    <name>hive.notification.event.poll.interval</name>
+    <value>0</value>
+  </property>
+
+  <property>
+    <name>hive.metastore.dml.events</name>
+    <value>true</value>
+    <description>Enable DML events for event processing</description>
+  </property>
+
+  <property>
+    <name>hive.metastore.transactional.event.listeners</name>
+    <value>org.apache.hive.hcatalog.listener.DbNotificationListener</value>
+    <description>Event listeners for metastore</description>
+  </property>
+</configuration>
